@@ -77,9 +77,9 @@ clone_repos() {
     git clone "git@github.com:jvdmolen/getm_coupled_bfm_2016.git"
     cd getm_coupled_bfm_2016 || exit 1
     # checkout the latest version:
-    # git checkout -b iow_20200609_bfm2016_20250116 remotes/origin/iow_20200609_bfm2016_20250116
+    git checkout -b iow_20200609_bfm2016_20250116 remotes/origin/iow_20200609_bfm2016_20250116
     # checkout specific commit:
-    git checkout -b iow_20200609_bfm2016_20250116 969dceb73ca9d801c03eb7f218da1d45d5748db3
+    # git checkout -b iow_20200609_bfm2016_20250116 969dceb73ca9d801c03eb7f218da1d45d5748db3
 
     # --- FABM ---
     echo "Cloning FABM..."
@@ -95,16 +95,10 @@ clone_repos() {
     ln -s "$HOME/home/GETM_SOURCES/getm_coupled_bfm_2016" "$HOME/home/getm-git"
     
     # Replace read_restart_ncdf.F90 in BFM for the coupled model:
-    rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/read_restart_ncdf.F90" "$HOME/home/BFM_SOURCES/bfm-git/src/getm/read_restart_ncdf.F90"
-
-    # Replace bio.F90 in BFM for the coupled model:
-    rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/bio.F90" "$HOME/home/BFM_SOURCES/bfm_2016/src/gotm/bio.F90"
+    #rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/read_restart_ncdf.F90" "$HOME/home/BFM_SOURCES/bfm-git/src/getm/read_restart_ncdf.F90"
 
     # Replace BenOrganism.nml in BFM for the coupled model:
-    rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/BenOrganism.nml" "$HOME/home/BFM_SOURCES/bfm_2016/bfm_nml/BenOrganism.nml"
-
-    # Replace BenOrganism.nml in BFM for the coupled model:
-    rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/GlobalDefsBFM.model" "$HOME/home/BFM_SOURCES/bfm_2016/src/BFM/General/GlobalDefsBFM.model"
+    #rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/GlobalDefsBFM.model" "$HOME/home/BFM_SOURCES/bfm_2016/src/BFM/General/GlobalDefsBFM.model"
 
     # Replace wave related source code for updated wave formulation in the coupled model:
     rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/wave_update/wave.F90" "$HOME/home/BFM_SOURCES/bfm_2016/src/BFM/Silt/wave.F90"
@@ -136,12 +130,8 @@ apply_source_updates(){
         [ -f "$f" ] || { echo "ERROR: missing $f"; exit 1; }
     done
 
-    # Macroaggregate sinking scaling factor (p_fMAsink in PelGlobal.nml):
-    rsync -av --force "$SRC_UPD/ModulePelGlobal.f90" "$BFM_SRC/PelB/ModulePelGlobal.f90"
-    rsync -av --force "$SRC_UPD/PelGlobal.F90"       "$BFM_SRC/PelB/PelGlobal.F90"
-
     # Issue 1: TEP near-bed correction uses sediR2 instead of sediR6:
-    rsync -av --force "$SRC_UPD/PelForcingForBen.F90" "$BFM_SRC/PelBen/PelForcingForBen.F90"
+    #rsync -av --force "$SRC_UPD/PelForcingForBen.F90" "$BFM_SRC/PelBen/PelForcingForBen.F90"
 
     # Suspension-feeder carbon-budget diagnostics:
     rsync -av --force "$SRC_UPD/FilterFeeder.F90" "$BFM_SRC/Ben/FilterFeeder.F90"

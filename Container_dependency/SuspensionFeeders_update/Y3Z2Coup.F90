@@ -117,8 +117,8 @@
 !write(LOGUNIT,*) 'before correctconc'
 !stop
 
-      call CorrectConcNearBed(Depth(BoxNumber),sediMeZ(iiZ2,BoxNumber) &
-                                   , p_heighty,1.0D+40,corr)
+      call CorrectConcNearBed(Depth(BoxNumber),sediMeZ(BoxNumber,iiZ2) &
+                                   , p_heighty,1.0D+40,corr) ! CGIANNOP bug fix
       ! flux Z2 -> Yy3 
       ruYy3c  = min(Depth(BoxNumberXY),p_heighty)*corr* Z2c(BoxNumber)
       call LimitChange(POSITIVE,ruYy3c,Z2c(BoxNumber)*Depth(BoxNumber),&

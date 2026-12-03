@@ -361,7 +361,7 @@
   food  =   food  + food_PT(:)
 
   ! For microzooplankton:
-  cx_any=sum(ZI_Fc,1)
+  cx_any=sum(ZI_Fc,2) !BDYE bug fix
   food_ZI  =    cx_any * MM_vector(cx_any,  clu)
   food  =   food+ food_ZI
 
@@ -635,7 +635,7 @@
 
   ! calculate max uptake  of food/m3. Check uptake pressure
   ! in lowest layer and limit if necessary
-  fluc=food_ZI *suf ;cx_any=sum(ZI_Fc,1)
+  fluc=food_ZI *suf ;cx_any=sum(ZI_Fc,2) !BDYE bug fix
   call LimitChange_vector(POSITIVE,fluc,cx_any,corr_max,px_limit)
   ! calculate max uptake  of food/m2. Compare uptake pressure
   ! with food in whole water column and limit if necessary

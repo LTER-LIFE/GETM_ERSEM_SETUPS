@@ -77,9 +77,9 @@ clone_repos() {
     git clone "git@github.com:jvdmolen/getm_coupled_bfm_2016.git"
     cd getm_coupled_bfm_2016 || exit 1
     # checkout the latest version:
-    # git checkout -b iow_20200609_bfm2016_20250116 remotes/origin/iow_20200609_bfm2016_20250116
+    git checkout -b iow_20200609_bfm2016_20250116 remotes/origin/iow_20200609_bfm2016_20250116
     # checkout specific commit:
-    git checkout -b iow_20200609_bfm2016_20250116 969dceb73ca9d801c03eb7f218da1d45d5748db3
+    # git checkout -b iow_20200609_bfm2016_20250116 969dceb73ca9d801c03eb7f218da1d45d5748db3
 
     # --- FABM ---
     echo "Cloning FABM..."
@@ -95,16 +95,10 @@ clone_repos() {
     ln -s "$HOME/home/GETM_SOURCES/getm_coupled_bfm_2016" "$HOME/home/getm-git"
     
     # Replace read_restart_ncdf.F90 in BFM for the coupled model:
-    rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/read_restart_ncdf.F90" "$HOME/home/BFM_SOURCES/bfm-git/src/getm/read_restart_ncdf.F90"
-
-    # Replace bio.F90 in BFM for the coupled model:
-    rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/bio.F90" "$HOME/home/BFM_SOURCES/bfm_2016/src/gotm/bio.F90"
+    #rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/read_restart_ncdf.F90" "$HOME/home/BFM_SOURCES/bfm-git/src/getm/read_restart_ncdf.F90"
 
     # Replace BenOrganism.nml in BFM for the coupled model:
-    rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/BenOrganism.nml" "$HOME/home/BFM_SOURCES/bfm_2016/bfm_nml/BenOrganism.nml"
-
-    # Replace BenOrganism.nml in BFM for the coupled model:
-    rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/GlobalDefsBFM.model" "$HOME/home/BFM_SOURCES/bfm_2016/src/BFM/General/GlobalDefsBFM.model"
+    #rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/GlobalDefsBFM.model" "$HOME/home/BFM_SOURCES/bfm_2016/src/BFM/General/GlobalDefsBFM.model"
 
     # Replace wave related source code for updated wave formulation in the coupled model:
     rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/wave_update/wave.F90" "$HOME/home/BFM_SOURCES/bfm_2016/src/BFM/Silt/wave.F90"
@@ -113,6 +107,8 @@ clone_repos() {
     rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/wave_update/Silt.nml" "$HOME/home/BFM_SOURCES/bfm_2016/bfm_nml/Silt.nml"
     rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/wave_update/getm_bio.F90" "$HOME/home/GETM_SOURCES/getm_coupled_bfm_2016/src/3d/getm_bio.F90"
     
+    # Macroaggregate sinking (PelGlobal) and suspension-feeder updates are applied
+    # in apply_source_updates, which runs before every compilation.
 
     echo "==========================================="
     echo " Cloning completed successfully"
@@ -121,11 +117,44 @@ clone_repos() {
 
 
 ###############################################################################
+# SOURCE UPDATES (applied before every compilation, modes 1 and 2)
+###############################################################################
+apply_source_updates(){
+    SRC_UPD="$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/SuspensionFeeders_update"
+    BFM_SRC="$HOME/home/BFM_SOURCES/bfm_2016/src/BFM"
+    echo "Applying suspension-feeder source updates from $SRC_UPD ..."
+
+    for f in "$SRC_UPD/ModulePelGlobal.f90" "$SRC_UPD/PelGlobal.F90" \
+             "$SRC_UPD/FilterFeeder.F90" "$SRC_UPD/BenOrganism.F90" "$SRC_UPD/BenGlobal.F90" \
+             "$SRC_UPD/Y3Z2Coup.F90" "$SRC_UPD/PelForcingForBen.F90" "$SRC_UPD/GlobalDefsBFM.model"; do
+        [ -f "$f" ] || { echo "ERROR: missing $f"; exit 1; }
+    done
+
+    # Issue 1: TEP near-bed correction uses sediR2 instead of sediR6:
+    #rsync -av --force "$SRC_UPD/PelForcingForBen.F90" "$BFM_SRC/PelBen/PelForcingForBen.F90"
+
+    # Suspension-feeder carbon-budget diagnostics:
+    rsync -av --force "$SRC_UPD/FilterFeeder.F90" "$BFM_SRC/Ben/FilterFeeder.F90"
+    rsync -av --force "$SRC_UPD/BenOrganism.F90"  "$BFM_SRC/Ben/BenOrganism.F90"
+    rsync -av --force "$SRC_UPD/BenGlobal.F90"    "$BFM_SRC/Ben/BenGlobal.F90"
+    rsync -av --force "$SRC_UPD/Y3Z2Coup.F90"     "$BFM_SRC/PelBen/Y3Z2Coup.F90"
+
+    # Variable definitions (overrides Container_dependency/GlobalDefsBFM.model).
+    # touch: make it newer than ModuleMem.F90 so CMake re-runs GenerateGlobalBFMF90Code
+    rsync -av --force "$SRC_UPD/GlobalDefsBFM.model" "$BFM_SRC/General/GlobalDefsBFM.model"
+    touch "$BFM_SRC/General/GlobalDefsBFM.model"
+}
+
+
+###############################################################################
 # COMPILATION
 ###############################################################################
 compile_models(){
     echo "Starting compilation..."
-    
+
+    # --- Copy updated BFM sources into the source tree ---
+    apply_source_updates
+
     # --- Clean build directories ---
     rm -rf "$HOME/home/build"
     rm -rf "$HOME/tools"
@@ -159,6 +188,10 @@ compile_models(){
     rm out
     ln -s "/export/lv9/projects/dws/model_output/active_runs/dws_500m" "$HOME/home/GETM_ERSEM_SETUPS/dws_500m/out"
     
+    # --- updated wave scheme: Silt.nml with effective-fetch wave method (2) ---
+    rsync -av --force "$HOME/home/GETM_ERSEM_SETUPS/Container_dependency/wave_update/Silt.nml" Silt.nml
+    sed -i 's/^wave_method=.*/wave_method=2/' Silt.nml
+
     # --- copy ecological nml files (optional) ---
     # rsync -av /export/lv9/user/qzhan/home/BFM_SOURCES/bfm-git/bfm_nml/ .
     ## To select biological variables output: 'bio_bfm.nml'

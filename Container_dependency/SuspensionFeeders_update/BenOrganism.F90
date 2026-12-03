@@ -295,10 +295,19 @@
         else
           px_any=max(ZERO,min(cmp,cm)-max(clmp,clm))/(cm-clm)
         endif
-        pYH(:,i)  =px_any/xfood_m*p_Hn(y,i)*MM_vector(cx_any*px_any, scalar )
-        food_HIc  =   food_HIc +cx_any* pYH(:,i)
+!CGIANNOP pYH(:,i)  =px_any/xfood_m*p_Hn(y,i)*MM_vector(cx_any*px_any, scalar )
+!CGIANNOP food_HIc  =   food_HIc +cx_any* pYH(:,i)
+!CGIANNOP x_foodinD1m_c=x_foodinD1m_c +  &
+!CGIANNOP   cx_any*pYH(:,i)*max(ZERO,min(cmp,D1m)-max(clmp,ZERO))/(cm-clm)
+        !CGIANNOP bug fix: pYH is a dimensionless selectivity, as pYY, pYF and pc are.
+        !CGIANNOP The /xfood_m (m2 -> m3) belongs only in the food term. Before,
+        !CGIANNOP pYH carried it and the ingestion ruBIc=cx*sug*pYH (below) divided
+        !CGIANNOP by xfood_m a second time: bacteria were eaten at 1/xfood_m
+        !CGIANNOP (~50x for Y2, ~300x for Y4) the rate the Holling response allows.
+        pYH(:,i)  =px_any*p_Hn(y,i)*MM_vector(cx_any*px_any, scalar )
+        food_HIc  =   food_HIc +cx_any* pYH(:,i)/xfood_m
         x_foodinD1m_c=x_foodinD1m_c +  &
-          cx_any*pYH(:,i)*max(ZERO,min(cmp,D1m)-max(clmp,ZERO))/(cm-clm)
+          cx_any*pYH(:,i)/xfood_m*max(ZERO,min(cmp,D1m)-max(clmp,ZERO))/(cm-clm)
       endif
     endif
   end do
