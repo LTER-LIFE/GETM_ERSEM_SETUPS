@@ -1,0 +1,14 @@
+# comments and empty lines are allowed in bdyinfo.dat.
+! comments are lines starting with ! or # in column 1
+! Number of western boundaries
+1
+1 1 194 4 0
+! Number of northern boundaries
+1
+194 2 327 4 0
+! Number of eastern boundaries
+1
+328 145 194 4 0
+! Number of southern boundaries
+1
+1 2 18 4 0

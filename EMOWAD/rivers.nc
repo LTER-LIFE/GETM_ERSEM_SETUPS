@@ -1,0 +1,1 @@
+/export/lv9/projects/dws/model_input/rivers/rivers_bfm_20260518_WaddenSea_all_Christos.nc

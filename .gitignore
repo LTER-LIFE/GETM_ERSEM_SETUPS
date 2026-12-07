@@ -1,5 +1,13 @@
+ls -las
+
+
+
 .Rproj.user
 .Rhistory
 .RData
 .Ruserdata
 /log/
+
+/EMOWAD/bin/
+/EMOWAD/out
+/EMOWAD/flex_out

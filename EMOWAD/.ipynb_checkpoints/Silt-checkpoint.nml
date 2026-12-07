@@ -1,0 +1,73 @@
+!-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+! MODEL  BFM - Biogeochemical Flux Model version 2.50-g
+!-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+!BOP
+!
+! !ROUTINE: Silt
+!
+! DESCRIPTION
+!   List of parameters values
+
+!   This file is generated directly from OpenSesame model code, using a code 
+!   generator which transposes from the sesame meta language into F90.
+!   F90 code generator written by P. Ruardij.
+!   structure of the code based on ideas of M. Vichi.
+!
+! !INTERFACE
+! parameter values for mem_Silt filled by InitSilt
+!
+
+!  
+!
+! !AUTHORS
+!   mfstep/ERSEM team
+!
+! !REVISION_HISTORY
+!   ---
+!
+! COPYING
+!   
+!   Copyright (C) 2006 P. Ruardij, the mfstep group, the ERSEM team 
+!   (rua@nioz.nl, vichi@bo.ingv.it)
+!
+!   This program is free software; you can redistribute it and/or modify
+!   it under the terms of the GNU General Public License as published by
+!   the Free Software Foundation;
+!   This program is distributed in the hope that it will be useful,
+!   but WITHOUT ANY WARRANTY; without even the implied warranty of
+!   MERCHANTEABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+!   GNU General Public License for more details.
+!
+!EOP
+!-------------------------------------------------------------------------!
+!BOC
+!
+!
+
+&Silt_parameters
+method=4
+stick_fact=0.25
+!-----------------------------------------------------------------------------
+! Wave formulation for the resuspension (BFM Silt/wave.F90)
+!  wave_method=1  jonswap() as originally compiled (default; nothing else needed)
+!  wave_method=2  jonswap() with wave_p, wave_Tdmax, wave_gamma below
+!                 (recalibrated depth law, DWS 2015: wave_p=1.7, wave_Tdmax=3600.)
+!  wave_method=3  effective-fetch scheme, calibrated DWS 2015 (recommended);
+!                 needs wave_fetch_file in getm_bio.inp (&getm_bfm_wave_nml)
+!  wave_method=4  jonswap() with an effective-fetch cap on the height;
+!                 needs wave_fetch_file with fetch_cap_* fields
+! Parameters (defaults shown; wave_gamma<0 selects 0.4 for 2,4 and 0.25 for 3)
+!  wave_p=2.0, wave_Tdmax=10800.0, wave_gamma=-1.0,
+!  wave_alpha_exp=0.8, wave_Tdmax_exp=18000.0, wave_Tdmax_tp=18000.0,
+!  wave_Tz_min=1.0
+!-----------------------------------------------------------------------------
+wave_method=3
+/
+!-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+!END namelist
+!-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+!BOP
+!-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+! MODEL  BFM - Biogeochemical Flux Model version 2.50
+!-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
