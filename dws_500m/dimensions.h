@@ -1,1 +1,1 @@
-Configurations/16x15/dws_500m.dim
+Configurations/15x10/dws_500m.dim
