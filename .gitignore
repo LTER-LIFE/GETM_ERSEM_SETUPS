@@ -16,3 +16,16 @@ ls -las
 /EMOWAD/EMOWAD.*.stderr
 /EMOWAD/EMOWAD.*.stdout
 /EMOWAD/.ipynb_checkpoints/*.stderr
+
+# files the EMOWAD run scripts regenerate
+/EMOWAD/.info.pid
+/EMOWAD/.ipynb_checkpoints/
+/EMOWAD/machinefile
+/EMOWAD/machinefile_keep
+/EMOWAD/new_hosts
+/EMOWAD/nodelist.txt
+/EMOWAD/bdy_2d.nc
+/EMOWAD/bdy_3d.nc
+/EMOWAD/getm.inp
+/EMOWAD/output_yaml.tmp
+/EMOWAD/flex_out
