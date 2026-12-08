@@ -9,7 +9,7 @@
 !  bio_AH=  horizontal diffusivity for biological variables
 !-------------------------------------------------------------------------------
 &getm_bio_nml
-  hotstart_bio=.true.,
+  hotstart_bio=.false.,
   bio_hor_adv=5
   bio_ver_adv=5
   bio_adv_split=2
@@ -18,7 +18,7 @@
 &getm_bfm_nml
  
   ben_param_file='Input/Ben_Sedprop.nc'
-  ben_init_file='Input/beninit_ersem.nc'
+  ben_init_file=''
 /
 !-------------------------------------------------------------------------------
 !  Effective-fetch fields for the BFM Silt wave scheme (Silt.nml wave_method 2)

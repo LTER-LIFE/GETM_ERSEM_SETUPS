@@ -11,3 +11,8 @@ ls -las
 /EMOWAD/bin/
 /EMOWAD/out
 /EMOWAD/flex_out
+
+/EMOWAD/core.*
+/EMOWAD/EMOWAD.*.stderr
+/EMOWAD/EMOWAD.*.stdout
+/EMOWAD/.ipynb_checkpoints/*.stderr

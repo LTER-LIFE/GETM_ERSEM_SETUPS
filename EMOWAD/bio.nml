@@ -50,12 +50,16 @@
   bioshade_feedback=.false.,
   bio_lagrange_mean=.false.,
   bio_npar=100000,
+/
+
+&bio_bfm_nml
   mass_conservation_diff=1,
   mass_conservation_adv=1,
   nega_test_after_horadv=.true.,
   nega_test_after_odv=.false.,
   mass_test_after_odv=.false.,
-  warning_level=2,
+  warning_level=1,
+  nan_test_after_adv=.true.
 /
 
 

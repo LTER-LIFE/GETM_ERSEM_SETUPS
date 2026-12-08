@@ -10,8 +10,8 @@
 ##SBATCH --ntasks-per-node=40
 #SBATCH --exclusive
 #SBATCH --time=4-1:00:00
-#SBATCH --output=/export/lv9/user/qzhan/model_output/active_runs/run_all.stdout
-#SBATCH --job-name="run_all"
+#SBATCH --output=/export/lv9/user/qzhan/model_output/active_runs/EMOWAD_run_all.stdout
+#SBATCH --job-name="EMOWAD"
 
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=christos.giannopoulos@nioz.nl,qing.zhan@nioz.nl
@@ -38,9 +38,9 @@ echo "after construction machinefile"
 cp machinefile machinefile_keep
 
 export GETMDIR=$HOME/home/getm-git/
-export runid=dws_500m
+export runid=EMOWAD
 
-cd $HOME/home/3D_models_WaddenSea/GETM_ERSEM_SETUPS/$runid/
+cd $HOME/home/GETM_ERSEM_SETUPS/$runid/
 
 rm *.stderr
 rm *.stdout
@@ -87,7 +87,7 @@ YEAR_STOP=2015
 echo $YEAR_BASE
 
 months="01 02 03 04 05 06 07 08 09 10 11 12"
-months="03 04 05 06"
+months="01"
 days="01"
 
 # for the benefit of adjusting output.yaml; must fit model time step
@@ -396,7 +396,7 @@ if [ $BASE_4 == "1" ]; then
            fi
 	   export start="$yy-$mm-$dd 00:00:00"
 	   export stop="$hot_yy-$hot_mm-$dd 00:00:00"
-  	   #export stop="$hot_yy-01-04 00:00:00"
+  	   export stop="$hot_yy-$mm-03 00:00:00" # EMOWAD test: 2 days
 
            export logdir=log/$runid/$conf/$yy$mm$dd
            export year=$yy

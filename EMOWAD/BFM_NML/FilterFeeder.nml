@@ -1,0 +1,148 @@
+!-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+! MODEL  BFM - Biogeochemical Flux Model version 2.50-g
+!-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+!BOP
+!
+! !ROUTINE: FilterFeeder
+!
+! DESCRIPTION
+!   List of parameters values
+
+!   This file is generated directly from OpenSesame model code, using a code 
+!   generator which transposes from the sesame meta language into F90.
+!   F90 code generator written by P. Ruardij.
+!   structure of the code based on ideas of M. Vichi.
+!
+! !INTERFACE
+! parameter values for mem_FilterFeeder filled by InitFilterFeeder
+!
+
+!  
+!
+! !AUTHORS
+!   mfstep/ERSEM team
+!
+! !REVISION_HISTORY
+!   ---
+!
+! COPYING
+!   
+!   Copyright (C) 2006 P. Ruardij, the mfstep group, the ERSEM team 
+!   (rua@nioz.nl, vichi@bo.ingv.it)
+!
+!   This program is free software; you can redistribute it and/or modify
+!   it under the terms of the GNU General Public License as published by
+!   the Free Software Foundation;
+!   This program is distributed in the hope that it will be useful,
+!   but WITHOUT ANY WARRANTY; without even the implied warranty of
+!   MERCHANTEABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+!   GNU General Public License for more details.
+!
+!EOP
+!-------------------------------------------------------------------------!
+!BOC
+!
+!
+!  p_dwat:  	 Food layer in the water ( only used in method 1)
+!  p_sum:  	 Growth rate
+!  p_vum:  	 volume filter rate per mgC
+!  p_q10:  	 q10
+!  p_R6:  	 Food matrix detritus on pelagic det. (R6)
+!  p_clu:  	 Lower limit of availability of a food source
+
+!  p_pueQ6:  	 Excreted fraction of uptake
+!  p_pudsil:  	 Selectvity for nutrients
+!  p_srs:  	 Relative respiration rate (mgC/mgC/d)
+!  p_sra:  	 Relative respiration rate  used for pumping (mgC/mgC/d)
+!  p_puf:  	 Part of uptake which is for filtering and thur respied
+!  p_pur:  	 Part of uptake used for digesting the food and thus respired
+!  p_sd:  	 Specific Mortality (0.03 peryear)   (1/d)
+!  p_sd2:  	 density dependent Specific Mortality 1/(mgC *d)
+!  p_qnc:  	 Fixed nutrient quotum N:C
+!  p_qpc:  	 Fixed nutrient quotum P:C
+!  p_clm:  	 Upper depth of accessed sediment layer
+!  p_cm:  	 Lower  depth of accessed sediment layer
+!  p_puQ6:  	 Food matrix detritus on the sediment (Q6)
+!  p_PI:  	 Food matrix Y4n on diatoms
+!  p_puP1(1,:)   selected phytplankton sources for food uptake by young FF
+!  p_puP1(2,:)   selected phytplankton sources for food uptake by adult FF
+!  p_puZE(1,:)   selected mesozooplankton sources for food uptake by young FF
+!  p_puZE(2,:)   selected mesozooplankton sources for food uptake by adult FF
+!  p_puePI       part of phytoplankton food which is excreted
+!  p_pueR2       part of TEP food which is excreted
+!  p_pueZI       part of microzooplankton food which is excreted
+!  p_pueZE       part of mesozooplankton food which is excreted
+!  p_pueR6       part of detrtius food which is excreted
+!  p_clO2o       Oxygen conentration where oxygen uptake become limited
+!                ( and inderectly food uptake)
+!  p_height      max height from where pelagic food is selected
+!  p_pePel       part of excretion which is directed to the pelagic
+!  p_peR6Pel     part of detritus excretion which is directed to the pelagic
+!  p_sxresus     rate of resuspension of filterfeeders at high bed stress
+!  p_xtauC       bed stress parameter which control resuspension.
+!  p_clu         minimum food concentration at which uptake by FF is limited 
+!
+!  In state Yysc the total amount of larvae the total amount of larvea in  
+!  pelagic and benthic is remembered/modelled
+!  This statevar is needed to model the spawning such that there are events
+!  ( moments in time) of one or twice per day at which new larvae arrive in the !  pelagic.
+
+!  p_smYyFc      amount of Young FF which is moved to the adult ones
+!  p_pYyFZ2      part of larvae which are mode to pelagic Y3->Z2
+!  p_Xspawning   max.part of biomas used for spawning
+!  p_lxsapwning  only spawning when part of adult biomass id above p_lxspawning
+!  p_fsaty       only spwaning if food saturation is above p_fsaty
+
+&FilterFeeder_parameters
+p_sum=0.65,0.13
+p_q10=2.0,2.0,
+p_R6=0.0,0.0,
+p_puPI(1,:)=0.5,1,0,0,1,1,  ! larvae cannot handele well large diatoms and P4
+p_puPI(2,:)=1,1,0,1,1,1, 
+p_puZE(1,:)=0,0,0,
+p_puZE(2,:)=0,0,0.5,
+p_puePI=0.25
+p_pueR2=0.0, !p_pueR2: value 0.0 means that R2  is direct excreted as faecelpellets
+p_pueR3=0.90
+p_pueZI=0.20
+p_pueZE=0.20
+p_pueR6=0.7
+p_srs=0.0027,0.0027,
+p_sra=0.030,0.002,
+p_pur=0.1225,0.1225,
+p_sd=0.00,0.0043,
+p_sd2=6.67e-9,6.67e-9,
+p_vum=1.2e-3,0.2e-3,
+p_clO2o=30.0,30.0,
+p_pePel=1.00,1.00,
+p_pR6Pel=0.5,0.5,
+p_pR6Pels=0.5,0.5,
+p_sxresus=0.10,0.06
+p_xtauC=50.0,50.0,
+p_clu=0.01,
+p_qnc=0.0164,
+p_qpc=0.00126,
+p_qCaCO3YFc=0.0,
+p_smYyFc=0.013,
+p_pYyFZ2=1.00,
+p_xspawning=0.60,
+p_lxspawning=0.2,
+p_heighty=0.02,
+p_fsat_c=500.0
+p_s_fsat=0.1
+p_clxTemp=3.5
+sw_lim=1
+/
+
+/
+!Removed parameters:
+! p_Rpsfcnp = 1.00,1.00,
+! p_Rpsfs   = 1.00,1.00,
+!-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+!END namelist
+!-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+!BOP
+!-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+! MODEL  BFM - Biogeochemical Flux Model version 2.50
+!-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
