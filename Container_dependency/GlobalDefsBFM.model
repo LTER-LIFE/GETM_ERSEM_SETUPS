@@ -807,7 +807,6 @@ end
 3d-calc flux  perm2
   grsPPm2=(P.c<-O3c):gross primary production:mg C/m2/d
   netPPm2=(P.c<-O3c)-(P.c->O3c):net primary production:mg C/m2/d
-  netPPBm2=(BP1.c<-O3c)-(BP1.c->O3c):net benthic primary production:mg C/m2/d  
   jnetR6c=(R6c<-P.c+Z.c+B1c)-(R6c->B1c):net detritus production:mg C/m2/d
   jnetR6n=(R6n<-P.n+B1n)-(R6n->B1n):net detritus production:mmol N/m2/d
   jnetR6p=(R6p<-P.p+B1p)-(R6p->B1p):net detritus production:mmol P/m2/d
@@ -832,6 +831,7 @@ end
 
 2d-calc flux
   jBPQ2c=Q2c<-BP.c : TEP production by Benthic Diatoms:mg C/m2/d
+  netPPBm2=(BP.c<-G3c)-(BP.c->G3c):net benthic primary production:mg C/m2/d
 end
 
 #3d-calc nettransport

@@ -96,42 +96,42 @@ B1c0=25
 &bfm_ben_init_nml  
 calc_init_bennut_states=0,
 p_poro0=0.423,
-p_qnQIc=0.004,
-p_qpQIc=0.0002,
-p_qsQIc=0.00005,
-Y1c0=1.0,            
+p_qnQIc=0.0061,   ! dws_500m value (2024 OG: 0.004) QZ 2026-12-08
+p_qpQIc=0.39E-3,   ! dws_500m value (2024 OG: 0.0002) QZ 2026-12-08
+p_qsQIc=0.00021,   ! dws_500m value (2024 OG: 0.00005) QZ 2026-12-08
+Y1c0=150.0,   ! dws_500m value (2024 OG: 1.0) QZ 2026-12-08
 Y6c0=1000.0,           
-Y2c0=50.0,
-Y4c0=500.0
+Y2c0=200.0,   ! dws_500m value (2024 OG: 50.0) QZ 2026-12-08
+Y4c0=10.0,   ! dws_500m value (2024 OG: 500.0) QZ 2026-12-08
 YFc0=5.0,   
-Y5c0=500.0, 
+Y5c0=1.0,   ! dws_500m value (2024 OG: 500.0) QZ 2026-12-08
 BP1c0=2.0,
-H1c0=290.0,           
-H2c0=210.0, 
+H1c0=165.0,   ! dws_500m value (2024 OG: 290.0) QZ 2026-12-08
+H2c0=45.0,   ! dws_500m value (2024 OG: 210.0) QZ 2026-12-08
 H3c0=201.0,          
-HNc0=7.0,
-Hac0=6.0,
-K1p0=0.1,	
-K11p0=0.1,	
-K21p0=0.1,
-K4n0=0.04,
-K14n0=0.01,
-K24n0=0.25,
-K3n0=0.002,
-K5s0=0.5, 
-K15s0=115.0,
+HNc0=3.0,   ! dws_500m value (2024 OG: 7.0) QZ 2026-12-08
+Hac0=1.5,   ! dws_500m value (2024 OG: 6.0) QZ 2026-12-08
+K1p0=1.0,   ! dws_500m value (2024 OG: 0.1) QZ 2026-12-08
+K11p0=15.0,   ! dws_500m value (2024 OG: 0.1) QZ 2026-12-08
+K21p0=7.0,   ! dws_500m value (2024 OG: 0.1) QZ 2026-12-08
+K4n0=0.478,   ! dws_500m value (2024 OG: 0.04) QZ 2026-12-08
+K14n0=3.5,   ! dws_500m value (2024 OG: 0.01) QZ 2026-12-08
+K24n0=2.5,   ! dws_500m value (2024 OG: 0.25) QZ 2026-12-08
+K3n0=1.05,   ! dws_500m value (2024 OG: 0.002) QZ 2026-12-08
+K5s0=80.0,   ! dws_500m value (2024 OG: 0.5) QZ 2026-12-08
+K15s0=60.0,   ! dws_500m value (2024 OG: 115.0) QZ 2026-12-08
 K25s0=17,
-K6r0=0.3,
-K16r0=0.5,
-K26r0=15.0,
-D1m0=0.015,            
-D2m0=0.026,            
+K6r0=1.8,   ! dws_500m value (2024 OG: 0.3) QZ 2026-12-08
+K16r0=5.0,   ! dws_500m value (2024 OG: 0.5) QZ 2026-12-08
+K26r0=5.0,   ! dws_500m value (2024 OG: 15.0) QZ 2026-12-08
+D1m0=0.024,   ! dws_500m value (2024 OG: 0.015) QZ 2026-12-08
+D2m0=0.075,   ! dws_500m value (2024 OG: 0.026) QZ 2026-12-08
 Qt6c0=50.0E3,
 Q21c0=500.0, 
 Q2c0=0.4, 
 Q12c0=0.45, 
 Q22c0=0.45, 
-G2o0=2.0 
+G2o0=100.0,   ! dws_500m value (2024 OG: 2.0) QZ 2026-12-08
 
 /
 
@@ -141,7 +141,19 @@ G2o0=2.0
 &bfm_save_nml
 nco_style_vars=.true.
 var_save=
+! QZ 2026-12-08: O3h,G3h,G13h,K1p,N1p,D1m,D2m,G2o,jK31K21p,jQ36Q26p,jbotN1p added at the top of ave_save for the alkalinity diagnostic (no inline ! comments: they cut the list short)
 ave_save= 
+          'O3h',
+          'G3h',
+          'G13h',
+          'K1p',
+          'N1p',
+          'D1m',
+          'D2m',
+          'G2o',
+          'jK31K21p',
+          'jQ36Q26p',
+          'jbotN1p',
 !          'N1p',
 !          'N3n',
 !          'N4n',

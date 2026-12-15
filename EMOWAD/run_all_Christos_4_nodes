@@ -1,7 +1,7 @@
 #!/bin/sh
 #SBATCH --partition=normal --qos=normal
 #SBATCH --nodes=4
-#SBATCH --nodelist=no69,no70,no71,no72
+#SBATCH --nodelist=no62,no63,no64,no65
 ##SBATCH --exclude=no69
 ##SBATCH --nodelist=no63,no64,no65,no66,no70,no72
 ##SBATCH --nodelist=no67,no68,no69,no70,no71,no72
@@ -340,8 +340,10 @@ fi  # BASE_3
 ##################################################################
 if [ $BASE_4 == "1" ]; then
 
-  export step_2d=8640 #360 hourly; 8640 daily
-  export step_3d=8640 #360 hourly; 8640 daily
+  export step_2d=360  #QZ 2026-12-08 hourly for alkalinity diagnostic; was 8640 (daily)
+  export step_3d=360  #QZ 2026-12-08 hourly for alkalinity diagnostic; was 8640 (daily)
+  export sync_2d=1  #QZ 2026-12-08 sync every save so output survives the crash; was 144 (xml)
+  export sync_3d=1  #QZ 2026-12-08 sync every save so output survives the crash; was 48 (xml)
   export save_initial=True
   
   export use_epoch=True 
